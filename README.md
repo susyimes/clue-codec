@@ -1,62 +1,55 @@
-# Clue Codec
+# LAIN-agreement（铃音的记忆写入协议）
 
-[![Verify specification](https://github.com/susyimes/clue-codec/actions/workflows/verify.yml/badge.svg)](https://github.com/susyimes/clue-codec/actions/workflows/verify.yml)
+[![Verify specification](https://github.com/susyimes/LAIN-agreement/actions/workflows/verify.yml/badge.svg)](https://github.com/susyimes/LAIN-agreement/actions/workflows/verify.yml)
 
-Clue Codec 是一种面向任务判决、保留来源指针的有损派生状态格式。它试图让不同模型或 Agent 传递紧凑、类型化、可去重和可恢复的状态，而不是传递全文、隐藏思维链或不可审计的跨模型向量。
+<p align="center"><img src="assets/lain.jpg" width="480" alt="lain — unofficial fan art"></p>
+<p align="center"><sub>非官方二次创作图（AI 生成）· serial experiments lain © NBCUniversal Entertainment Japan</sub></p>
 
-> A draft specification for task-bound, provenance-preserving state compression across AI agents.
+LAIN-agreement 是一个信息学协议：把信息编码为碎片化、线索性、通用符号化的高压缩形式。同一套编码既可用于 Agent 的记忆写入，也可用于 Agent 之间的信息传递；解读时可以由读端从符号本身大致反解，也可以借助检索与联网做更精确的反解。
 
-完整规范：[`clue-codec.md`](clue-codec.md)
+> An informatics protocol: information as fragmented, cue-like, universally symbolic, highly compressed writing — approximately self-decoding, and recoverable further via retrieval.
 
-## 当前状态
+名字致意 Serial Experiments Lain：记忆存在于 Wired 之中，凭线索随时重新进入。
 
-- 版本：`v0.2`
-- 规范：`draft / documented`
-- 实现：尚未随仓库提供 parser、codec linter、canonicalizer 或状态机
-- 实验：尚未完成等任务、等预算 benchmark
-- 互操作：两个独立实现通过 golden fixtures 前，不宣称 interoperable
+完整规范：[`LAIN-agreement.md`](LAIN-agreement.md)
 
-仓库中的 `scripts/check_spec.py` 只检查规范文档自身的编码、章节、围栏和关键合同完整性；它不是 Clue Codec 实现，也不提升上述成熟度状态。
+## 一眼看懂
 
-## 核心边界
+```lain
+L/0.1 @26-08-18 #GPT-6本周是否官宣GA
+- GPT-6于[08-24,08-30]内官宣GA ~2 ^openai官方发布索引
+! 命名政策: 官名不同即非同代 ^openai naming policy
+? Astra与GPT-6的官方关系
+. 判决 倾向未发布 ~7
+```
 
-- 先绑定可判真的任务 Atom，再决定什么值得进入派生状态。
-- Atom、Entity、Evidence、Constraint、StateOp、Gap 与 Verdict 严格分型。
-- EvidenceRef 绑定稳定引用、内容哈希、selector、抓取时间和依赖组。
-- Patch 绑定身份、序号、基线 revision/hash 与结果 revision/hash。
-- `StateOp` 只使用幂等的 `set/add/remove`，不使用 toggle。
-- 默认数字只是 producer-local heuristic；只有显式校准 profile 才能解释为 nats。
-- STATE 永不替代权威正文；精确措辞必须回到校验过哈希的来源。
+读端有四级解法：直读符号骨架（L0）；用自身世界知识大致反解（L1）；拿 `^` 键与独特词组检索联网精确反解（L2）；需要审计时用哈希指针回源核对（L3，严格模式）。
 
-## 文档结构
+## 设计要点
 
-规范包含：
+- 三层共享字典：模型先验 `K`、网络 `W`、符号表 `Σ`——写坐标，不写内容。
+- 公开信息只值一个检索键；私有信息写到先验可反解。
+- 碎片独立、残缺合法、append-only；语法松弛，读端是模型不是解析器。
+- 好线索像好搜索词：压缩质量 = 每 token 的可定位性。
+- 前身 Clue Codec v0.2 的哈希与状态机合同降级为可选严格模式。
 
-- v0.2 紧凑文本 EBNF 与 canonicalization；
-- Snapshot/Patch 状态机、幂等、去重、乱序和恢复；
-- 分数、校准、依赖组和判决 policy；
-- EvidenceRef 与不可信解引用边界；
-- 完整 packet 样例、错误模型、GroupX 集成边界；
-- 语法、状态、证据、任务保真与成本验证门槛；
-- 可直接粘贴给模型的 STATE-only 系统提示。
+## 仓库结构
+
+- [`LAIN-agreement.md`](LAIN-agreement.md) — v0.1 规范
+- [`archive/clue-codec-v0.2.md`](archive/clue-codec-v0.2.md) — 前身规范（严格模式方向的最大化参考设计）
+- [`scripts/check_spec.py`](scripts/check_spec.py) — 规范文档结构与内嵌样例的 lint
+
+## 状态
+
+`draft`。编解码器实现、运行时与等预算 benchmark 均未交付；"高压缩"当前基于样例观察，不作为结论宣称。
 
 ## 校验
 
 需要 Python 3.10 或更高版本：
 
 ```bash
-python scripts/check_spec.py clue-codec.md
+python scripts/check_spec.py LAIN-agreement.md
 ```
-
-当前发布文件：
-
-- 975 行
-- 40,050 UTF-8 字节
-- SHA-256：`1c7e59ccbfbf32d654fead78462505cb604c501c211d3ca3de3b1cd0e693d891`
-
-## 参与修改
-
-规范变更应同时维护语义、EBNF、错误模型、样例和验证门槛。若实现尚未交付或 benchmark 尚未完成，请勿把状态从 `documented` 提升为 `probed`、`verified` 或 `interoperable`。
 
 ## License
 

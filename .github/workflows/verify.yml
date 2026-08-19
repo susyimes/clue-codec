@@ -17,6 +17,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: Check specification structure
-        run: python scripts/check_spec.py clue-codec.md
+        run: python scripts/check_spec.py LAIN-agreement.md
       - name: Verify published checksum
         run: sha256sum --check SHA256SUMS

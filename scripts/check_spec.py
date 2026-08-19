@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the integrity of the published Clue Codec specification document."""
+"""Check the LAIN-agreement specification document and lint embedded examples."""
 
 from __future__ import annotations
 
@@ -11,64 +11,68 @@ import unicodedata
 from pathlib import Path
 
 
-REQUIRED_STATUS = (
-    "规范状态：`draft / documented`",
-    "实现状态：尚未实现 linter、状态机或互操作测试",
-    "证据状态：尚未完成等任务、等预算 benchmark",
+TITLE = "# LAIN-agreement v0.1（铃音的记忆写入协议）\n"
+
+REQUIRED_MARKERS = (
+    "> 状态：`draft`",
+    "碎片化",
+    "线索性",
+    "通用符号化",
+    "高压缩",
+    "大致反解",
+    "检索联网",
+    "严格模式",
 )
 
-REQUIRED_TYPES = (
-    "Atom",
-    "Entity",
-    "CalibrationProfile",
-    "DecisionPolicy",
-    "EvidenceRef",
-    "Evidence",
-    "Constraint",
-    "StateOp",
-    "Gap",
-    "Verdict",
+TYPE_SYMBOL_ROWS = (
+    "| `!` |",
+    "| `.` |",
+    "| `>` |",
+    "| `+` |",
+    "| `-` |",
+    "| `?` |",
+    "| `~` |",
+    "| `=` |",
+    "| `^` |",
 )
 
-REQUIRED_ERRORS = (
-    "UNSUPPORTED_VERSION",
-    "NON_CANONICAL",
-    "UNDEFINED_ATOM",
-    "UNDEFINED_ENTITY",
-    "UNDEFINED_PROFILE",
-    "UNDEFINED_POLICY",
-    "UNDEFINED_REF",
-    "PATCH_DUPLICATE",
-    "PATCH_ID_COLLISION",
-    "STALE_BASE",
-    "BASE_MISSING",
-    "RESULT_HASH_MISMATCH",
-    "RECORD_CONFLICT",
-    "INVALID_SCORE_PROFILE",
-    "DEPENDENCY_CONFLICT",
-    "VERDICT_POLICY_MISMATCH",
-    "POINTER_UNREACHABLE",
-    "POINTER_ACCESS_DENIED",
-    "CONTENT_HASH_MISMATCH",
-    "SELECTOR_NOT_FOUND",
-)
+LEVEL_ROWS = ("| L0 |", "| L1 |", "| L2 |", "| L3 |")
 
-REQUIRED_EBNF = (
-    "packet          = version LF header LF patch LF",
-    'version         = "CC/0.2" ;',
-    "state_verb      = \"set\" | \"add\" | \"remove\" ;",
-    'verdict_value   = "0" | "1" | "bot" ;',
-    "qstr            = canonical JSON string ;",
-)
+FRAGMENT_LINE = re.compile(r"^(?:L/0\.1(?: |$)|[!.>+\-?~=^] \S)")
 
 
 class SpecError(ValueError):
-    """Raised when the Markdown specification fails an integrity check."""
+    """Raised when the specification fails an integrity check."""
 
 
 def require(condition: bool, message: str) -> None:
     if not condition:
         raise SpecError(message)
+
+
+def lint_lain_blocks(text: str) -> int:
+    """Validate every ```lain fenced example; return the number of blocks."""
+    blocks = 0
+    in_fence = False
+    fence_info = ""
+    for lineno, line in enumerate(text.splitlines(), start=1):
+        if line.startswith("```"):
+            if in_fence:
+                in_fence = False
+            else:
+                in_fence = True
+                fence_info = line[3:].strip()
+                if fence_info == "lain":
+                    blocks += 1
+            continue
+        if in_fence and fence_info == "lain" and line.strip():
+            require("\t" not in line, f"line {lineno}: tab inside lain example")
+            require(
+                FRAGMENT_LINE.match(line) is not None,
+                f"line {lineno}: invalid fragment line: {line!r}",
+            )
+    require(not in_fence, "unclosed code fence")
+    return blocks
 
 
 def check(path: Path) -> tuple[int, int, str]:
@@ -82,31 +86,22 @@ def check(path: Path) -> tuple[int, int, str]:
     require("\r" not in text, "line endings must be LF")
     require(text.endswith("\n"), "document must end with LF")
     require(text == unicodedata.normalize("NFC", text), "document must be NFC")
-    require(text.startswith("# 线索压缩方案（Clue Codec）v0.2\n"), "wrong title/version")
+    require(text.startswith(TITLE), "wrong title/version")
     require(not re.search(r"(?i)\b(?:TODO|TBD|FIXME)\b", text), "placeholder found")
 
-    for marker in REQUIRED_STATUS:
-        require(marker in text, f"missing status marker: {marker}")
-    for type_name in REQUIRED_TYPES:
-        require(f"`{type_name}`" in text, f"missing semantic type: {type_name}")
-    for error_name in REQUIRED_ERRORS:
-        require(f"`{error_name}`" in text, f"missing error code: {error_name}")
-    for production in REQUIRED_EBNF:
-        require(production in text, f"missing EBNF production: {production}")
+    sections = [int(m.group(1)) for m in re.finditer(r"(?m)^## (\d+)\. ", text)]
+    require(sections == list(range(12)), "sections 0..11 are incomplete or out of order")
+    require("\n## 最短规格\n" in text, "missing final one-line spec")
 
-    numbered_sections = [
-        int(match.group(1))
-        for match in re.finditer(r"(?m)^## ([1-9]|1[0-8])\. ", text)
-    ]
-    require(numbered_sections == list(range(1, 19)), "sections 1..18 are incomplete")
+    for marker in REQUIRED_MARKERS:
+        require(marker in text, f"missing marker: {marker}")
+    for row in TYPE_SYMBOL_ROWS:
+        require(row in text, f"missing type symbol row: {row}")
+    for row in LEVEL_ROWS:
+        require(row in text, f"missing decode level row: {row}")
 
-    fence_count = len(re.findall(r"(?m)^```", text))
-    require(fence_count > 0 and fence_count % 2 == 0, "unbalanced code fences")
-    require(text.count("CC/0.2") >= 4, "missing packet profile/examples")
-    require("CC → H → P → A → N → K → Y → R → E → C → S → G → D → Z" in text,
-            "missing canonical record order")
-    require("v0.2 **没有规范化二进制定长包**" in text, "missing L2 boundary")
-    require("HUMAN/STATE" in text, "missing host isolation boundary")
+    lain_blocks = lint_lain_blocks(text)
+    require(lain_blocks >= 3, "need at least 3 lain examples")
 
     digest = hashlib.sha256(data).hexdigest()
     return len(text.splitlines()), len(data), digest
