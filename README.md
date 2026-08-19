@@ -41,6 +41,10 @@ L/0.1 @26-08-18 #GPT-6本周是否官宣GA
 - [`archive/`](archive/) — 已归档的历史文档
 - [`scripts/check_spec.py`](scripts/check_spec.py) — 规范文档结构与内嵌样例的 lint
 
+## 相关项目
+
+- [LAIN-memory](https://github.com/susyimes/LAIN-memory) — 铃音的记忆运行时：可运行的 Agent 记忆引擎（`cueweave`），与本协议构成编码层 / 运行时层的互补分工。
+
 ## 状态
 
 `draft`。编解码器实现、运行时与等预算 benchmark 均未交付；"高压缩"当前基于样例观察，不作为结论宣称。
