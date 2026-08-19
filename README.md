@@ -31,14 +31,14 @@ L/0.1 @26-08-18 #GPT-6本周是否官宣GA
 - 公开信息只值一个检索键；私有信息写到先验可反解。
 - 碎片独立、残缺合法、append-only；语法松弛，读端是模型不是解析器。
 - 好线索像好搜索词：压缩质量 = 每 token 的可定位性。
-- 前身 Clue Codec v0.2 的哈希与状态机合同降级为可选严格模式。
+- 哈希回源、去重等强合同不属于协议本体，仅在可选的严格模式（L3）中使用。
 
 ## 仓库结构
 
 - [`LAIN-agreement.md`](LAIN-agreement.md) — v0.1 规范
 - [`sample/`](sample/) — 真实来源的编码样例
 - [`experiments/`](experiments/) — 协议验证实验记录（§10 门槛证据）
-- [`archive/clue-codec-v0.2.md`](archive/clue-codec-v0.2.md) — 已归档的前身规范（仅作历史记录）
+- [`archive/`](archive/) — 已归档的历史文档
 - [`scripts/check_spec.py`](scripts/check_spec.py) — 规范文档结构与内嵌样例的 lint
 
 ## 状态
