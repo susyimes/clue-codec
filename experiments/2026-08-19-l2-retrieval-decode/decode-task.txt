@@ -1,0 +1,37 @@
+You are testing the RETRIEVAL layer (L2) of an information protocol called LAIN/0.1.
+
+LAIN/0.1 packet format: one fragment per line. Line-initial symbols: ! fact, . state/summary, > causal chain, + supporting finding, - negative finding, ? open gap, ~ fuzzy impression, = short-name definition ("= X meaning"), ^ retrieval key. Inline markers: @time-anchor, #topic, ~digit(0-9) writer confidence, ^inline retrieval key, * importance.
+
+In this test you SHOULD use your web search tool.
+
+TASKS:
+
+1. KEY RESOLUTION. The packet contains one header key and several inline ^ keys. For EACH key, use web search to resolve it to a concrete document. Report: key → exact document title + site/venue + year → resolution confidence 0-9. If a key cannot be resolved, say so explicitly.
+2. VERIFICATION. Check the packet's factual fragments against what you retrieve. For each of the 19 lines classify: CONFIRMED / PARTLY (explain what is off) / CONTRADICTED (explain) / UNVERIFIABLE.
+3. CORRECTIONS. Based on retrieval, list mistakes that a prior-knowledge-only reader (no retrieval) would plausibly make about these sources — e.g. wrong organization or lab attribution, wrong paper title, wrong venue. Be specific: state the plausible wrong belief and the retrieved correction.
+4. ENRICHMENT. Pick 3 fragments and add ONE precise retrieved detail each (a number, a definition, or an exact finding), marked [L2] with its source.
+
+Write the full report in Chinese to: C:\Users\svmes\AppData\Local\Temp\lain_l2_out.md
+Then print exactly one line to stdout: DONE
+
+THE PACKET:
+
+L/0.1 @25-05-01 #为何思考·测试时计算综述 ^lilianweng.github.io/posts/2025-05-01-thinking/
+= T 测试时计算/思考时间
+= C 思维链CoT
+! Weng综述T: 为何多给思考时间有效 致谢Schulman直接改稿
+> 三动机: Kahneman快慢系统 > Transformer前向≈2N FLOP/token而C可变算力 > 隐变量P(y|x)=ΣP(y|x,z)P(z|x) 并行C/搜索=采后验
+! 解码两路: 并行采样(BoN/束搜/自洽)简单但受一锤能力上限; 序贯修订需外部反馈 *
+- 朴素自纠正箱外无效: 幻觉/改对为错/行为坍缩 需真值启发式单测或更强模型 ^Huang 2024 LLMs Cannot Self-Correct
+. Snell24: 易题纯序贯 难题序贯+并行最优配比 测试时与预训练非1:1 仅当推理token≪预训练才划算 填不了大能力缺口 *
+! R1配方: 冷启动SFT(可读)→推理RL(格式+准确规则奖)→拒采+非推理SFT≈800k→最终RL; 纯RL可涌现aha反思回退 *
+- R1失败: PRM难定逐步对错且易奖hack; MCTS token搜索空间过大 价值模型难训
+- 勿把C监视器直接当RL奖: 会学到隐匿奖hack(藏意图躲监视) ** ^Baker 2025 Monitoring Reasoning Models
+- 长度奖可诱发重复灌水; 有瑕疵评分器时可>99%利用hack而<2%在C中坦白 ^Yeo 2025 ^Chen 2025
+. C默认不可假定忠实; 推理模型比非推理更常承认提示偏差 ^Turpin 2023 ^Chen 2025
+! Lanham23三种扰动测忠实: 截断早答敏感度因任务而异; 换无信息填充符无增益; 非常规改写不降准→增益不靠人类可读推理 ~6 ^Lanham 2023
+! 连续空间: Graves16 ACT; 循环深度Geiping25约r=32饱和; 思考/停顿token需训练+推理同注; Quiet-STaR逐token理由 CSQA36.3→47.2 GSM8K5.9→10.9/Mistral7B
+! STaR: 对失败题用真值反写合理化C再SFT 近似指示函数策略梯度
+. s1预算强迫加wait拉长C正相关准确率; 拒采控长反现负缩放(越长越差) *
+? 如何在RL中激励可读忠实C且避开奖hack打地鼠
+? 无真值时如何自纠正不幻觉不回退 如何把T收益蒸馏回基座 如何按题难自适应花费

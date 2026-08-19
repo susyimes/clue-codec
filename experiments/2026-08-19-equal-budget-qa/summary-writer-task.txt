@@ -1,0 +1,8 @@
+Read the file C:\Users\svmes\AppData\Local\Temp\why-we-think-source.txt — it is the plain-text capture of a technical blog article. Do not read any other file. Do not use web search.
+
+Write a Chinese summary of this article with a HARD BUDGET: at most 2100 UTF-8 bytes (roughly 650-700 Chinese characters).
+
+Purpose: another AI model, which has NOT read the article, will answer detailed questions about the article's content using ONLY your summary. So maximize the number of specific, decision-relevant facts preserved per byte: methods, classifications, findings, failure modes, key numbers, names of cited works. Plain prose or compact bullets — your choice. Stay within budget.
+
+Write the summary to: C:\Users\svmes\AppData\Local\Temp\baseline_summary.md
+Then print exactly one line to stdout: DONE

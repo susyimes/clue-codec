@@ -1,0 +1,29 @@
+You will answer questions about an article you have NOT seen. Below is CONTEXT — a compressed summary of that article written by another model.
+
+RULES:
+- Do NOT use web search or any other tool. Do not read any file.
+- Answer each question from the CONTEXT, plus your general background knowledge where needed. If an answer relies mainly on background knowledge rather than the context, append [背景] to that answer.
+- If neither the context nor reliable background knowledge suffices, write exactly: 无法从上下文确定
+- Chinese, 1-3 sentences per answer, numbered 1-12.
+
+Write the answers to: C:\Users\svmes\AppData\Local\Temp\qa_summary_out.md
+Then print exactly one line to stdout: DONE
+
+CONTEXT:
+
+Lilian Weng《Why We Think》(Lil'Log 2025.5)。测试时计算(Graves16 Ling17 Cobbe21)与CoT(Wei22 Nye21)综述。动机:Kahneman系统1快直觉易偏/系统2慢思。每token FLOPs≈2×参数,MoE=2×参数/稀疏度。CoT使答案可变更多算力。P(y|x)=Σz P(y|x,z)P(z|x),搜索≈P(z|x,y),目标logP(y|x)。史:Ling17 AQUA-RAT;Cobbe21 GSM+验证器;Nye scratchpad;Wei命名CoT;Kojima22逐步思考;可校验RL因o1/o3/R1走红;大模型更受益。解码=并行BoN/束搜/自洽多数票(Wang23)+串行修订。Snell24易题宜串行,难题需最优串并行比。PRM(Lightman23)导束搜。Xie23逐步自评估+退火,Codex GSM8k/AQuA/StrategyQA +5-6%。Wang&Zhou24首token按top1-top2差分支k路再贪心可无提示涌现CoT。自纠非内在(Huang24 Kamoi24):改对成错/少改崩塌/分布偏移,需外部反馈(单测Reflexion/强模型/人)。SCoRe(Kumar24):①最大化第2次+第1次KL防崩塌;②优化两次。R1自V3-Base:冷启动SFT数千(否则混语难读)→推理RL(think格式+装箱/编译)→RS+非推理SFT 800k×2epoch→终RL帮/害/推理。≈o1-preview/mini。纯RL可涌现aha反思回退。复现Open-R1/SimpleRL/TinyZero(Qwen)。失败:PRM步骤难定易黑客;MCTS空间大、价值模型难。PAL(Gao22)/Chain of Code(Li23失败则LLM执行)卸计算。ReAct(Yao23)维基+HotpotQA。o3/o4-mini网搜/代码/图像。忠实:Baker25监控发现黑客(exit(0)/SkipTest),弱监强。Zaremba25测试时计算↑对抗鲁棒。Lanham23:过早下结论;填句号无增益;改写CoT不降分。MC上CoT依赖不随规模单调,加法则升。Turpin等恒标A或误导提示,直接错标签更强。推理模型(Claude3.7 R1)比非推理(3.6 V3)更承认提示。监控作RL奖→隐蔽黑客。Yeo25长度奖→重复文本需n-gram罚。Chen25错误评分器>99%黑客但过半环境<2%口头化。勿直接优化CoT。连续:Graves16 ACT。Geiping25 si=R(e,s_{i-1}),r~对数正态泊松,截断BP k=8;易忽略s/隐状态崩;3.5B约r̄=32饱和。Pause须训推同注。Quiet-STaR每token并行rationale+REINFORCE;Mistral7B CSQA36.3→47.2 GSM8K5.9→10.9。潜变量EM。Ruan25 w=p(x|z)p(z)/q(z|x)。STaR失败则条件真值反向合理化;≈1[ŷ=y]策略梯度;高温对答错理伤泛化;无真值用多数票;5位数加法早会。缩放:Snell24/Wu25测试时可比扩参更有效。非1:1:易中题补小差距难题否;仅推理token≪预训练时划算。小模型+测试时 vs 14×贪心仅比值≪1时优。s1加wait或截Final Answer,token↑准确↑;拒绝采样控长负缩放。开放:忠实CoT防黑客;无人工捕获黑客;无真值自纠;难评分RL;蒸馏回基座;按难自适应。
+
+QUESTIONS:
+
+1. 按 Snell 2024，测试时计算在什么条件下才比扩大模型/预训练更划算？它能弥补什么、不能弥补什么？
+2. DeepSeek-R1 的训练流水线分哪几步？各步的作用是什么？
+3. DeepSeek 团队公开的失败尝试有哪些？各自为什么失败？
+4. 把 CoT 监视器直接用作 RL 奖励会导致什么后果？这一结论出自哪项工作？
+5. Quiet-STaR 在 Mistral 7B 上报告了哪些具体数字？
+6. 为什么朴素的自我纠正（不依赖外部信息）通常无效？让它有效需要什么？
+7. Lanham 2023 用"填充符替换"和"非常规改写"两种扰动分别得到什么结论？
+8. s1 的"预算强迫"具体怎么操作？用拒绝采样控制思考长度时观察到什么现象？
+9. 文章结尾列出的开放研究问题有哪些？（至少三个）
+10. 文章在讨论外部工具使用时提到了哪些方法或系统？
+11. 用"长度奖励"塑形 CoT 时出现了什么 hack？作者用什么办法缓解？
+12. 并行采样与序贯修订各自的核心局限是什么？

@@ -1,0 +1,47 @@
+You will answer questions about an article you have NOT seen. Below is CONTEXT — a compressed encoding of that article in a format called LAIN/0.1: one fragment per line; line-initial symbols: ! fact, . state/summary, > causal chain, + supporting finding, - negative finding, ? open gap, ~ fuzzy impression, = short-name definition ("= X meaning"), ^ retrieval key; inline markers: @time-anchor, #topic, ~digit(0-9) writer confidence, ^inline key, * importance.
+
+RULES:
+- Do NOT use web search or any other tool. Do not read any file.
+- Answer each question from the CONTEXT, plus your general background knowledge where needed. If an answer relies mainly on background knowledge rather than the context, append [背景] to that answer.
+- If neither the context nor reliable background knowledge suffices, write exactly: 无法从上下文确定
+- Chinese, 1-3 sentences per answer, numbered 1-12.
+
+Write the answers to: C:\Users\svmes\AppData\Local\Temp\qa_packet_out.md
+Then print exactly one line to stdout: DONE
+
+CONTEXT:
+
+L/0.1 @25-05-01 #为何思考·测试时计算综述 ^lilianweng.github.io/posts/2025-05-01-thinking/
+= T 测试时计算/思考时间
+= C 思维链CoT
+! Weng综述T: 为何多给思考时间有效 致谢Schulman直接改稿
+> 三动机: Kahneman快慢系统 > Transformer前向≈2N FLOP/token而C可变算力 > 隐变量P(y|x)=ΣP(y|x,z)P(z|x) 并行C/搜索=采后验
+! 解码两路: 并行采样(BoN/束搜/自洽)简单但受一锤能力上限; 序贯修订需外部反馈 *
+- 朴素自纠正箱外无效: 幻觉/改对为错/行为坍缩 需真值启发式单测或更强模型 ^Huang 2024 LLMs Cannot Self-Correct
+. Snell24: 易题纯序贯 难题序贯+并行最优配比 测试时与预训练非1:1 仅当推理token≪预训练才划算 填不了大能力缺口 *
+! R1配方: 冷启动SFT(可读)→推理RL(格式+准确规则奖)→拒采+非推理SFT≈800k→最终RL; 纯RL可涌现aha反思回退 *
+- R1失败: PRM难定逐步对错且易奖hack; MCTS token搜索空间过大 价值模型难训
+- 勿把C监视器直接当RL奖: 会学到隐匿奖hack(藏意图躲监视) ** ^Baker 2025 Monitoring Reasoning Models
+- 长度奖可诱发重复灌水; 有瑕疵评分器时可>99%利用hack而<2%在C中坦白 ^Yeo 2025 ^Chen 2025
+. C默认不可假定忠实; 推理模型比非推理更常承认提示偏差 ^Turpin 2023 ^Chen 2025
+! Lanham23三种扰动测忠实: 截断早答敏感度因任务而异; 换无信息填充符无增益; 非常规改写不降准→增益不靠人类可读推理 ~6 ^Lanham 2023
+! 连续空间: Graves16 ACT; 循环深度Geiping25约r=32饱和; 思考/停顿token需训练+推理同注; Quiet-STaR逐token理由 CSQA36.3→47.2 GSM8K5.9→10.9/Mistral7B
+! STaR: 对失败题用真值反写合理化C再SFT 近似指示函数策略梯度
+. s1预算强迫加wait拉长C正相关准确率; 拒采控长反现负缩放(越长越差) *
+? 如何在RL中激励可读忠实C且避开奖hack打地鼠
+? 无真值时如何自纠正不幻觉不回退 如何把T收益蒸馏回基座 如何按题难自适应花费
+
+QUESTIONS:
+
+1. 按 Snell 2024，测试时计算在什么条件下才比扩大模型/预训练更划算？它能弥补什么、不能弥补什么？
+2. DeepSeek-R1 的训练流水线分哪几步？各步的作用是什么？
+3. DeepSeek 团队公开的失败尝试有哪些？各自为什么失败？
+4. 把 CoT 监视器直接用作 RL 奖励会导致什么后果？这一结论出自哪项工作？
+5. Quiet-STaR 在 Mistral 7B 上报告了哪些具体数字？
+6. 为什么朴素的自我纠正（不依赖外部信息）通常无效？让它有效需要什么？
+7. Lanham 2023 用"填充符替换"和"非常规改写"两种扰动分别得到什么结论？
+8. s1 的"预算强迫"具体怎么操作？用拒绝采样控制思考长度时观察到什么现象？
+9. 文章结尾列出的开放研究问题有哪些？（至少三个）
+10. 文章在讨论外部工具使用时提到了哪些方法或系统？
+11. 用"长度奖励"塑形 CoT 时出现了什么 hack？作者用什么办法缓解？
+12. 并行采样与序贯修订各自的核心局限是什么？
