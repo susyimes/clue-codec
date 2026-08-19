@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.md text eol=lf whitespace=-trailing-space
+*.py text eol=lf
+*.yml text eol=lf
