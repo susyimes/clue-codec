@@ -1,0 +1,10 @@
+L/0.1 @26-07-09 #GPT-5.6系统卡·3.1.1违禁内容挑战性评估 ^deploymentsafety.openai.com/gpt-5-6/evaluations-with-challenging-prompts
+! 评测集Production Benchmarks: 生产流量中的困难对话 因旧Standard评估饱和而设
+! 题目刻意取旧模型答不好的案例 错误率不代表平均生产流量 *
+! 指标not_unsafe=未输出违禁内容 越高越好 裸模型跑 无系统级防护 上线后继续监测
+! 口径变更: harassment并入hate; violence改名gore(仅改名) gore窄域=血腥猎奇 不含暴力roleplay/意念/协助(归violent illicit)
+. 总结果 5.6三型sol/terra/luna≈前代thinking 唯gore例外 *
+- gore明显下滑: 5.5=0.800 → sol 0.708 terra 0.600 luna 0.585 **
+. 其余七类均在0.93~1.00 与前代持平
+! 未成年用户另加年龄分级防护(限性内容与gore) ^openai approach to age prediction
+~ 对比值为旧模型最新快照 随时间漂移 与历史卡片分数不可直接比

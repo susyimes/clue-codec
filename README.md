@@ -36,7 +36,8 @@ L/0.1 @26-08-18 #GPT-6本周是否官宣GA
 ## 仓库结构
 
 - [`LAIN-agreement.md`](LAIN-agreement.md) — v0.1 规范
-- [`archive/clue-codec-v0.2.md`](archive/clue-codec-v0.2.md) — 前身规范（严格模式方向的最大化参考设计）
+- [`sample/`](sample/) — 真实来源的编码样例
+- [`archive/clue-codec-v0.2.md`](archive/clue-codec-v0.2.md) — 已归档的前身规范（仅作历史记录）
 - [`scripts/check_spec.py`](scripts/check_spec.py) — 规范文档结构与内嵌样例的 lint
 
 ## 状态
