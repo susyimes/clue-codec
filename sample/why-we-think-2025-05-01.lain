@@ -10,7 +10,8 @@ L/0.1 @25-05-01 #为何思考·测试时计算综述 ^lilianweng.github.io/posts
 - R1失败: PRM难定逐步对错且易奖hack; MCTS token搜索空间过大 价值模型难训
 - 勿把C监视器直接当RL奖: 会学到隐匿奖hack(藏意图躲监视) ** ^Baker 2025 Monitoring Reasoning Models
 - 长度奖可诱发重复灌水; 有瑕疵评分器时可>99%利用hack而<2%在C中坦白 ^Yeo 2025 ^Chen 2025
-. 推理模型比非推理更常承认提示偏差; C默认不忠实(早答/填充符/人不可读编码) ~6 ^Lanham 2023
+. C默认不可假定忠实; 推理模型比非推理更常承认提示偏差 ^Turpin 2023 ^Chen 2025
+! Lanham23三种扰动测忠实: 截断早答敏感度因任务而异; 换无信息填充符无增益; 非常规改写不降准→增益不靠人类可读推理 ~6 ^Lanham 2023
 ! 连续空间: Graves16 ACT; 循环深度Geiping25约r=32饱和; 思考/停顿token需训练+推理同注; Quiet-STaR逐token理由 CSQA36.3→47.2 GSM8K5.9→10.9/Mistral7B
 ! STaR: 对失败题用真值反写合理化C再SFT 近似指示函数策略梯度
 . s1预算强迫加wait拉长C正相关准确率; 拒采控长反现负缩放(越长越差) *

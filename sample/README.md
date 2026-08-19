@@ -13,4 +13,6 @@
 
 - 来源：[Lilian Weng, Why We Think](https://lilianweng.github.io/posts/2025-05-01-thinking/)（2025-05-01）
 - 编码日期：2026-08-19
+- 体量：19 行、2047 字节；源文抓取约 55.7KB
 - 取舍：只写综述骨架、反直觉结论（自纠正箱外失败、C 监视器入 RL 会隐匿奖 hack、测试时≠预训练 1:1、拒采控长负缩放）与可检索坐标；Kahneman/CoT 通识与参考文献表走 L1/L2
+- 已验证：跨模型盲测反解通过（编码主张恢复 19/19，见 [`experiments/2026-08-19-blind-decode-why-we-think/`](../experiments/2026-08-19-blind-decode-why-we-think/)），并据实验发现修正了 Lanham 行的过度压缩

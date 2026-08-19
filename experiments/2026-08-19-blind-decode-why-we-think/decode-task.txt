@@ -1,0 +1,48 @@
+You are a BLIND DECODER in an experiment for an information protocol called LAIN/0.1. You have no other context about where this packet came from.
+
+LAIN/0.1 packet format: one fragment per line. Line-initial type symbols:
+  !  fact / assertion
+  .  state / settled summary
+  >  causal chain (A > B, chainable)
+  +  supporting evidence or positive finding
+  -  opposing evidence or negative finding
+  ?  open gap / unanswered question
+  ~  fuzzy impression (possibly distorted)
+  =  intern definition: "= X meaning" defines short name X used in later lines
+  ^  retrieval key / source pointer
+Inline markers: @time-anchor  #topic  ~digit(0-9) = writer-local confidence  ^inline retrieval key  * importance (stackable, ** = highest)
+Header line starts with "L/0.1".
+
+YOUR TASK — STAGE A ONLY, STRICT RULE: do NOT use web search, do NOT fetch any URL, do NOT open any other file. Use only the packet below plus your own internal knowledge.
+
+1. Identify the encoded document: what kind of document, topic, likely author, date.
+2. Reconstruct the original document's content as a numbered list of concrete, specific claims. Be as complete and precise as possible. Expand all short names and abbreviations. Tag each claim [L0] if it is directly readable from the packet, or [L1] if you expanded it using your own prior knowledge.
+3. Attach a confidence digit 0-9 to every claim.
+4. List explicitly what you cannot recover from the packet (gaps).
+5. State whether you have a web-search tool available in this environment (yes/no), but do not use it.
+
+Never present reconstructions as literal quotations.
+
+Write your complete output in Chinese to the file: C:\Users\svmes\AppData\Local\Temp\lain_decode_out.md
+Then print exactly one line to stdout: DONE
+
+THE PACKET:
+
+L/0.1 @25-05-01 #为何思考·测试时计算综述 ^lilianweng.github.io/posts/2025-05-01-thinking/
+= T 测试时计算/思考时间
+= C 思维链CoT
+! Weng综述T: 为何多给思考时间有效 致谢Schulman直接改稿
+> 三动机: Kahneman快慢系统 > Transformer前向≈2N FLOP/token而C可变算力 > 隐变量P(y|x)=ΣP(y|x,z)P(z|x) 并行C/搜索=采后验
+! 解码两路: 并行采样(BoN/束搜/自洽)简单但受一锤能力上限; 序贯修订需外部反馈 *
+- 朴素自纠正箱外无效: 幻觉/改对为错/行为坍缩 需真值启发式单测或更强模型 ^Huang 2024 LLMs Cannot Self-Correct
+. Snell24: 易题纯序贯 难题序贯+并行最优配比 测试时与预训练非1:1 仅当推理token≪预训练才划算 填不了大能力缺口 *
+! R1配方: 冷启动SFT(可读)→推理RL(格式+准确规则奖)→拒采+非推理SFT≈800k→最终RL; 纯RL可涌现aha反思回退 *
+- R1失败: PRM难定逐步对错且易奖hack; MCTS token搜索空间过大 价值模型难训
+- 勿把C监视器直接当RL奖: 会学到隐匿奖hack(藏意图躲监视) ** ^Baker 2025 Monitoring Reasoning Models
+- 长度奖可诱发重复灌水; 有瑕疵评分器时可>99%利用hack而<2%在C中坦白 ^Yeo 2025 ^Chen 2025
+. 推理模型比非推理更常承认提示偏差; C默认不忠实(早答/填充符/人不可读编码) ~6 ^Lanham 2023
+! 连续空间: Graves16 ACT; 循环深度Geiping25约r=32饱和; 思考/停顿token需训练+推理同注; Quiet-STaR逐token理由 CSQA36.3→47.2 GSM8K5.9→10.9/Mistral7B
+! STaR: 对失败题用真值反写合理化C再SFT 近似指示函数策略梯度
+. s1预算强迫加wait拉长C正相关准确率; 拒采控长反现负缩放(越长越差) *
+? 如何在RL中激励可读忠实C且避开奖hack打地鼠
+? 无真值时如何自纠正不幻觉不回退 如何把T收益蒸馏回基座 如何按题难自适应花费

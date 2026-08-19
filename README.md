@@ -37,6 +37,7 @@ L/0.1 @26-08-18 #GPT-6本周是否官宣GA
 
 - [`LAIN-agreement.md`](LAIN-agreement.md) — v0.1 规范
 - [`sample/`](sample/) — 真实来源的编码样例
+- [`experiments/`](experiments/) — 协议验证实验记录（§10 门槛证据）
 - [`archive/clue-codec-v0.2.md`](archive/clue-codec-v0.2.md) — 已归档的前身规范（仅作历史记录）
 - [`scripts/check_spec.py`](scripts/check_spec.py) — 规范文档结构与内嵌样例的 lint
 
